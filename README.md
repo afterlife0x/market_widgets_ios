@@ -1,6 +1,8 @@
 # Market Widgets for iOS
 
-A reusable WidgetKit integration for a public price feed. Add a host publisher and a small price widget to your own app. The Swift package contains no wallet, API key, networking client, third-party SDK or brand assets. You supply an App Group and the quotes. This is a development preview.
+MarketWidgets is a Swift package for sharing public price quotes between an iOS app and a WidgetKit extension. The host supplies the quotes and the App Group. The package includes a cache and a sample widget. This is a development preview.
+
+The [Cake Wallet walkthrough](docs/cake-wallet.md) traces a quote from the integrated [afterlife0x fork](https://github.com/afterlife0x/cake_wallet/tree/main) to its Home Screen widgets.
 
 ## Try it locally
 
@@ -32,6 +34,6 @@ bash tool/check-ios.sh
 
 The file `market-v1.json` holds at most 50 unique asset IDs and 128 KiB. Prices are finite and positive when present. Dates use Unix seconds. A failed quote, absent price, absent timestamp, clock skew over one minute into the future or age of 15 minutes or more marks the quote stale. History contains at most 96 positive prices. `change24h` is expressed in percentage points.
 
-The version-one modes are `enabled`, `torOnly` and `disabled`. Only the host contacts its provider. The host enforces transport policy and must cancel obsolete work, including a change back to an earlier policy while a request is pending. The [Cake Wallet reference](https://github.com/afterlife0x/cake_wallet/tree/integration/all/ios/WidgetShared) adds provider-specific coordination and revision checks.
+The version-one modes are `enabled`, `torOnly` and `disabled`. Only the host contacts its provider. The host enforces transport policy and must cancel obsolete work, including a change back to an earlier policy while a request is pending. The [Cake Wallet reference](https://github.com/afterlife0x/cake_wallet/tree/main/ios/WidgetShared) adds provider-specific coordination and revision checks.
 
 Use a background queue for writes. Writers share an advisory file lock with a short deadline. Handle `MarketStoreError.busy` with a bounded retry. Keep network calls outside a write. All writers must use the same directory and locking convention. Never store addresses, holdings, wallet names, private data or application credentials in this cache.
