@@ -1,6 +1,6 @@
 # Market widgets in Cake Wallet
 
-The [afterlife0x Cake Wallet fork](https://github.com/afterlife0x/cake_wallet/tree/integration/all) uses the shared snapshot model in its **Crypto price** and **Crypto watchlist** widgets. The complete app example is on `integration/all`. It includes Cake Wallet's own price service, Flutter bridge and widget views.
+The [afterlife0x Cake Wallet fork](https://github.com/afterlife0x/cake_wallet/tree/main) uses the shared snapshot model in its **Crypto price** and **Crypto watchlist** widgets. The complete app example includes Cake Wallet's own price service, Flutter bridge and widget views.
 
 ## Follow a quote to the Home Screen
 
@@ -23,8 +23,8 @@ The diagram follows the cache path from the source. When enabled, the Cake Walle
 
 | What to follow | Source |
 |---|---|
-| Settings changes and publication from Flutter | [MarketWidgetSync](https://github.com/afterlife0x/cake_wallet/blob/integration/all/lib/reactions/market_widget_sync.dart) |
-| App Group storage and Cake Wallet's price provider | [Shared Swift sources](https://github.com/afterlife0x/cake_wallet/tree/integration/all/ios/WidgetShared) |
-| Widget configuration, entitlements and device checks | [Cake Wallet widget extension](https://github.com/afterlife0x/cake_wallet/tree/integration/all/ios/CakeWidgets) |
+| Settings changes and publication from Flutter | [MarketWidgetSync](https://github.com/afterlife0x/cake_wallet/blob/main/lib/reactions/market_widget_sync.dart) |
+| App Group storage and Cake Wallet's price provider | [Shared Swift sources](https://github.com/afterlife0x/cake_wallet/tree/main/ios/WidgetShared) |
+| Widget configuration, entitlements and device checks | [Cake Wallet widget extension](https://github.com/afterlife0x/cake_wallet/tree/main/ios/CakeWidgets) |
 
 Use the [standalone publisher](../Example/HostApp/PublishQuote.swift) and [sample widget](../Example/WidgetExtension/ExampleWidgets.swift) for a small example with a synthetic quote. The shared cache is for public quotes. Keep wallets, holdings and credentials out of its records.
